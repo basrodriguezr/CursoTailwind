@@ -1,0 +1,605 @@
+@import "tailwindcss";
+
+@layer base {
+    /*FUENTES*/
+    @font-face{
+        font-family: "TrebuchetMS";
+        src: url('/css/fonts/TrebuchetMS.ttf');
+        font-weight: normal;
+        font-style: normal;
+    }
+
+    @font-face{
+        font-family: "BebasNeue";
+        src: url('/css/fonts/BebasNeue.otf');
+        font-weight: normal;
+        font-style: normal;
+    }
+
+    @font-face{
+        font-family: "WebSymbolsRegular";
+        src: url('/css/fonts/websymbols-regular-webfont.eot');
+        src: url('/css/fonts/websymbols-regular-webfont.eot?#iefix') format('embedded-opentype'),
+            url('/css/fonts/websymbols-regular-webfont.woff') format('woff'),
+            url('/css/fonts/websymbols-regular-webfont.ttf') format('truetype'),
+            url('/css/fonts/websymbols-regular-webfont.svg#WebSymbolsRegular') format('svg');
+        font-weight: normal;
+        font-style: normal;
+    }    
+
+    .symbol{
+        font-family: "WebSymbolsRegular";
+    }
+
+    .bebas{
+        font-family: "BebasNeue";
+    }
+
+    .trebuchet{
+        font-family: "TrebuchetMS";
+    }     
+}
+
+@layer components {
+    header{
+        @apply
+            h-20 
+            bg-black 
+            text-white 
+            font-sans
+            xs:h-36
+            md:h-20;
+    }
+
+    body{
+        @apply bg-[url('../css/img/pattern.png')] bg-scroll;
+    }
+    
+    .contenedor{
+        @apply             
+            container
+            mx-auto            
+            flex
+            md:h-20
+            xs:flex-col
+            md:flex-row;
+    }
+
+    /*INICIO ESTILOS PARA LOGO*/
+    .contenedor-logo {
+        @apply            
+            w-70
+            mt-4
+            pt-0.5
+            pb-0.5
+            ml-5
+            text-center
+            tracking-wider
+            cursor-pointer
+            overflow-hidden
+            transition
+            duration-300
+            rounded-sm
+            bg-azul-claro;
+    }    
+
+    .contenedor-logo:hover {
+        @apply text-black bg-gray-200;
+    }
+
+    .text-logo{
+        @apply 
+            block
+            float-right
+            text-4xl
+            mr-16
+            transition
+            duration-100                        
+            mt-1
+            group-hover:animate-from-right            
+        ;
+    }
+
+    .tuerca{
+        @apply             
+            block
+            float-left
+            text-3xl
+            mt-1
+            ml-11
+            animate-spin-low
+            group-hover:animate-from-bellow;
+    }
+    /*FIN ESTILOS PARA LOGO*/
+
+    /*INICIO MENU*/
+    .menu{
+        @apply 
+            flex 
+            flex-row
+            h-20 
+            items-center 
+            text-2xl 
+            text-center 
+            xs:space-x-2
+            xs:text-center
+            md:space-x-3
+            md:justify-end
+            lg:space-x-5
+            xl:space-x-8;
+    }
+
+    .menu-item{
+        @apply  
+            tracking-wider 
+            flex-1;
+                
+    }
+
+    .menu-item-a{
+        @apply 
+            block 
+            transition 
+            duration-200 
+            hover:text-azul-claro 
+            transform hover:scale-125;
+    }
+    /*FIN MENU*/
+    /*INICIO BANNER*/
+    .banner{
+        @apply 
+            w-full
+            h-28
+            mb-5
+            border-8    
+            border-white
+            overflow-hidden
+            shadow
+            bg-[url('../css/img/bakbaner.png')]
+            bg-position-[-200px_-200px];                
+    }
+
+    .banner h1{
+        @apply
+            block
+            text-white
+            text-4xl
+            font-normal
+            tracking-wider
+            m-6
+            mx-auto
+            text-center
+            xs:text-2xl 
+            xs:mt-8      
+        ;
+    }
+    /*FIN BANNER*/
+
+    /*INICIO CARDS*/
+    .cards{
+        @apply 
+            flex 
+            justify-between
+            lg:flex-nowrap 
+            md:flex-wrap
+            xs:flex-wrap
+        ;
+    }
+
+    .card{
+        @apply 
+            flex-1
+            border-2
+            border-gray-300
+            shadow-md
+            bg-white
+            overflow-hidden
+            hover:bg-black
+            xl:h-80
+            xl:m-5
+            lg:m-3
+            xl:p-5
+            lg:p-3
+            lg:h-70
+            md:h-30
+            sm:w-full
+            xs:w-full
+
+        ;
+    }
+
+    .card-icon{
+        font-family: "WebSymbolsRegular";
+        @apply 
+            block
+            w-full
+            text-center
+            xl:h-20
+            xl:text-4xl
+            xl:mt-10
+            lg:h-10
+            lg:text-2xl
+            lg:mt-5
+            md:h-12
+            md:text-3xl
+            xs:text-3xl
+            mx-auto
+            transition
+            duration-300
+            group-hover:text-5xl
+            group-hover:text-azul-claro 
+            group-hover:animate-show-card-icon    
+        ;
+    }
+
+    .card-category{
+        font-family: "TrebuchetMS";
+        @apply 
+            w-full
+            3xl:text-xl
+            xl:h-12
+            xl:text-lg
+            xs:text-xs
+            xs:mt-4
+            lg:h-8
+            md:h-8            
+            lg:text-xs
+            md:mb-3
+            font-bold
+            text-center
+            text-azul-oscuro
+            transition
+            duration-300
+            group-hover:animate-show-card-category
+        ;
+    }
+
+    .card-description{
+        font-family: "TrebuchetMS";
+        font-weight: bold;
+        @apply 
+            md:text-xs
+            text-center
+            text-azul-oscuro
+            text-base
+            transition
+            duration-300
+            group-hover:animate-show-card-description
+            md:hidden
+            sm:hidden
+            xs:hidden
+            lg:block
+        ;
+    }
+    /*FIN CARDS*/
+
+    /*INICIO ARTICULOS*/
+    .articles-header{
+        font-family: "BebasNeue";
+        background: url('../css/img/pxgray.png'), white;
+        @apply
+            block
+            w-full
+            h-auto
+            text-center
+            text-4xl
+            font-normal
+            tracking-widest
+            pt-2.5 
+            border
+            shadow-[0px_1px_0px_#393d3f,1px_2px_0px_#393d3f,2px_3px_0px_#393d3f]
+        ;
+    }  
+
+    .article-info{
+        @apply 
+            float-right
+            bg-gray-700
+            text-white
+            text-xs    
+            leading-6
+            h-8
+            p-1  
+            -m-2.5    
+            rounded-bl-lg  
+        ;
+    }   
+
+    .article-item{
+        font-family: "TrebuchetMS";
+        @apply 
+            w-full
+            h-auto
+            border
+            border-gray-200
+            m-10
+            mx-auto
+            p-2.5
+            bg-white
+            shadow-md
+        ;
+    }
+    
+    .article-info span{
+        @apply 
+            m-2.5
+        ;
+    }
+
+    .article-title{
+        font-family: "TrebuchetMS";
+        @apply 
+            block
+            text-2xl
+            m-1
+        ;
+    }
+
+    .article-title a{
+        font-family: "TrebuchetMS";
+        @apply 
+            text-azul-oscuro
+            transition
+            duration-200
+            hover:underline
+        ;
+    }
+
+    .article-description{
+        @apply 
+            block
+            mt-3
+            mb-3
+            text-base
+            font-sans
+            font-normal
+        ;
+    }
+    /*FIN ARTICULOS*/
+
+    /*INICIO BARRA LATERAL*/
+    .lateral{
+        @apply 
+            order-2 
+            flex-none 
+            w-72 
+            min-h-full
+        ;
+    }
+
+    .aside-header{
+        font-family: "BebasNeue";
+        background: url('../css/img/pxgray.png'), white;
+        @apply
+            block
+            w-full
+            h-10
+            leading-10
+            text-3xl
+            font-medium
+            tracking-widest
+            pl-3.5 pt-1
+            mb-3.5
+            border  
+            shadow-[0px_1px_0px_#393d3f,1px_2px_0px_#393d3f,2px_3px_0px_#393d3f]          
+        ;
+    }
+
+    .aside-box{
+        @apply 
+            w-11/12
+            h-auto
+            mx-auto
+            m-5
+            p-3
+            bg-white
+            shadow-[0px_0px_0px_rgba(0,0,0,0.3),0px_3px_7px_rgba(0,0,0,0.3),0px_1px_0px_#FFFFFF_inset,0px_-3px_1px_rgba(0,0,0,0.3)_inset]
+        ;
+    }
+
+    .aside-box form input[type=text]{
+        @apply
+            border-gray-500 
+            rounded-sm 
+            w-8/12
+        ;
+    } 
+
+    .aside-box form input[type=button]{
+        @apply
+            w-3/12
+            text-xl
+            text-right
+            text-gray-500
+        ;
+    } 
+
+    .aside-box form label{
+         font-family: "WebSymbolsRegular";
+        @apply  
+            absolute 
+            h-8 
+            pt-1
+        ;
+    }
+
+    .aside-box form input[type=email], .aside-box form input[type=password]{
+        @apply
+            block 
+            mx-auto 
+            w-10/12 
+            h-8 
+            border 
+            border-gray-200
+            shadow-inner 
+            rounded-md 
+            text-gray-500 
+            transition 
+            duration-300 
+            outline-none 
+            focus:outline-none
+            focus:text-gray-600
+            mb-2
+            ml-5
+        ;
+    } 
+    
+    .aside-box form input[type=submit], .aside-box form input[type=reset]{
+        font-family: "TrebuchetMS";
+        @apply
+            w-24
+            h-8
+            ml-5
+            mb-3
+            mt-3
+            text-center
+            text-white
+            text-base
+            font-light
+            border
+            border-azul-oscuro
+            bg-gradient-to-b from-azul-claro to-azul-oscuro
+            rounded-sm
+            cursor-pointer
+            transition
+            duration-300
+        ;
+    } 
+
+    .aside-box form a{
+        @apply
+            block  
+            underline
+            hover:text-azul-oscuro 
+            transition
+            text-center
+            text-xs
+        ;
+    } 
+    
+    .aside-box #twitter a, .aside-box #facebook a, .aside-box #youtube a{
+        font-family: "WebSymbolsRegular";
+        @apply 
+            block
+            text-gray-700
+            text-3xl
+            mt-3
+            mb-5
+            ml-10
+        ;
+    }
+
+    .aside-box #twitter p, .aside-box #facebook p, .aside-box #youtube p{
+        @apply 
+            block
+            absolute
+            h-10
+            pl-2
+            pr-2
+            pt-1
+            ml-25
+            -mt-13
+            font-bold
+            font-sans
+            text-azul-oscuro
+            tracking-wide
+            shadow-md
+            border-4
+            border-white
+            bg-gray-100
+            transition
+            duration-400
+            opacity-0
+            -translate-x-3/4
+            group-hover:opacity-100
+            group-hover:transform
+            group-hover:translate-x-1
+            cursor-pointer
+        ;
+
+    }
+    /*FIN BARRA LATERAL*/
+}
+/*TEMAS*/
+@theme {
+    --color-azul-claro: #37bcf9;
+    --color-azul-oscuro: #0370b9;
+    --animate-spin-low: spin-low 5s linear infinite;
+    --animate-from-bellow: from-bellow 1s linear;
+    --animate-from-right: from-right 1s linear;
+    --animate-bg-banner: bg-banner 10s linear infinite;
+    --animate-show-banner-text: show-banner-text 5s linear;
+    --animate-show-card-icon: show-card-icon 0.5s linear;
+    --animate-show-card-category: show-card-category 0.4s linear;
+    --animate-show-card-description: show-card-description 0.4s linear;
+
+    /*SCREENS*/
+    --breakpoint-xs: 360px;
+    --breakpoint-sm: 480px;
+    --breakpoint-md: 640px;   
+    --breakpoint-lg: 728px;
+    --breakpoint-xl: 1024px;
+    --breakpoint-2xl: 1280px;
+    --breakpoint-3xl: 1536px;    
+    /*FIN SCREENS*/
+
+    --shadow-header3D: header3D 0px 1px 0px #393d3f, 1px 2px 0px #393d3f, 2px 3px 0px #393d3f;
+}
+/*INICIO ANIMACIONES LOGO*/
+@keyframes spin-low {
+    0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes from-bellow {
+    0% { transform: translateY(0%); }
+    50% { transform: translateY(200%); }
+  100% { transform: translateY(0%); }
+}
+
+@keyframes from-right {
+    0% { transform: translateX(0%); }
+    50% { transform: translateX(200%); }
+  100% { transform: translateX(0%); }
+}
+/*FIN ANIMACIONES LOGO*/
+@keyframes bg-banner {
+    0% { background-position: 0px 0px; }
+  100% { background-position: -200px -200px;}
+}
+
+@keyframes show-banner-text {
+    0% { 
+        transform: translateX(-600%) scale(5,5); 
+        opacity: 1; 
+    }
+    50% { 
+        transform: translateX(600%) scale(5,5); 
+        opacity: 1; 
+    }
+    75% { 
+        transform: translateX(-600%) scale(5,5); 
+        color: transparent;
+        opacity: 0;
+    }
+    100% { 
+        transform: translateX(0%) scale(1,1); 
+        color: white;
+        opacity: 1;
+    }
+}
+
+@keyframes show-card-icon {
+    from {transform: translateY(-200%);}
+    to {transform: translateY(0%);}
+}
+
+@keyframes show-card-category {
+    from {transform: translateY(-300%);}
+    to {transform: translateY(0%);}
+}
+
+@keyframes show-card-description {
+    from {transform: translateX(-200%);}
+    to {transform: translateX(0%);}
+}
